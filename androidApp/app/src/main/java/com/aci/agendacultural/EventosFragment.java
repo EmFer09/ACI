@@ -7,7 +7,8 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ListView;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.aci.agendacultural.adapter.EventosAdapter;
 import com.aci.agendacultural.api.ApiService;
@@ -25,7 +26,7 @@ import retrofit2.Response;
 
 public class EventosFragment extends Fragment {
 
-    private ListView lista_eventos; // donde se va a mostrar la lista de eventos
+    private RecyclerView lista_eventos; // donde se va a mostrar la lista de eventos
     private List<Eventos> listaEventos; // almacena los objetos Eventos que encuentra Retrofit
     private EventosAdapter adapter; // para almacenar esos objetos en los item_eventos
     private ApiService apiService; // para hacer peticiones a la API
@@ -66,7 +67,12 @@ public class EventosFragment extends Fragment {
         filtroCategorias = vista.findViewById(R.id.filtro_botones_pelis_expos);
 
         listaEventos = new ArrayList<>(); // se inicializa una lista vacía que almacenará los objs recibidos por la API
-        adapter = new EventosAdapter(requireContext(), R.layout.item_eventos, listaEventos); // se llama al adapter creado en EventosAdapter
+        lista_eventos.setLayoutManager(
+                new LinearLayoutManager(requireContext()));
+        adapter = new EventosAdapter(listaEventos, evento -> { // se llama al adapter creado en EventosAdapter
+            FichaEventoDialogFragment dialog = FichaEventoDialogFragment.newInstance(evento.getEventoId()); // para mostrar el dialog
+            dialog.show(getParentFragmentManager(), FichaEventoDialogFragment.TAG);
+        });
         lista_eventos.setAdapter(adapter); // asocio el adapter al ListView (elemento xml) para mostrar los objetos de listaEventos
 
         // ahora se carga retrofit

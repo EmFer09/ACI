@@ -38,6 +38,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/direccionEvento"
         android:text="@string/web_Sala"
-        android:id="@+id/webSala" />
+        android:id="@+id/webSala" /> <!-- web aquí tiene sentido? -->
 
 </androidx.constraintlayout.widget.ConstraintLayout>

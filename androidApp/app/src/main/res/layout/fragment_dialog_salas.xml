@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_height="580dp"
+    app:cardCornerRadius="28dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F3EDE5">
+
+        <TextView
+            android:id="@id/nombreSalaFichaEv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="16dp"
+            android:layout_marginStart="12dp"
+            android:text="@string/nombre_de_la_sala"
+            android:textStyle="bold"
+            android:textSize="38sp" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/nombreSalaFichaEv"
+            android:id="@+id/bloque1">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginStart="12dp"
+                android:text="@string/donde_es"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:id="@id/dondeEs"
+                android:layout_marginTop="14dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/dondeEs"
+                android:layout_marginStart="12dp"
+                android:id="@id/direccionEvento"
+                android:textSize="18sp"
+                android:text="@string/direccion_Evento" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/direccionEvento"
+                android:layout_marginTop="14dp"
+                android:layout_marginStart="12dp"
+                android:id="@+id/masInfo"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:text="@string/mas_info" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/masInfo"
+                android:layout_marginStart="12dp"
+                android:id="@+id/webSala"
+                android:textSize="18sp"
+                android:textColor="#4c8596"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/pagina_web" />
+            <!-- luego en el fragment.java hacer un onClickListener con el url recibido por la api:
+            string url = sala.getWeb() web SalasetOnClickListener y pasarle el url-->
+            <ImageView
+                android:layout_width="200dp"
+                android:layout_height="80dp"
+                android:contentDescription="@null"
+                android:src="@drawable/violetas"
+                app:layout_constraintTop_toBottomOf="@id/webSala"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="4dp"
+                android:id="@id/violetasEv" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="@id/violetasEv"
+                app:layout_constraintTop_toTopOf="@id/violetasEv">
+                <Button
+                    android:id="@+id/boton_corazon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="@android:color/transparent"
+                    android:drawableTop="@drawable/corazon"
+                    android:text="@string/guardar"
+                    android:textColor="#706D69"
+                    android:textSize="12sp"
+                    android:drawablePadding="2dp"
+                    android:elevation="0dp"
+                    android:stateListAnimator="@null" />
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            app:layout_constraintTop_toBottomOf="@id/bloque1" >
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/EventosFichaSala"
+                android:text="@string/menu_eventos"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:textStyle="bold"
+                android:textSize="29sp"
+                android:layout_marginStart="12dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/lista_eventos_salas"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layout_constraintTop_toBottomOf="@id/EventosFichaSala"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:scrollbars="none"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="12dp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>
+

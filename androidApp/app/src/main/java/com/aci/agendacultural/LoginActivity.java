@@ -39,6 +39,10 @@ public class LoginActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_login);
 
+        Toast.makeText(this, "LoginActivity iniciada", Toast.LENGTH_LONG).show();
+
+        Log.d("ACI_DEBUG", "He entrado en LoginActivity");
+
         //llamada a los botones
         email = findViewById(R.id.inicio_email);
         contrasenya = findViewById(R.id.inicio_contrasena);

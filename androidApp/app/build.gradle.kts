@@ -16,6 +16,28 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        ndk {
+            abiFilters += setOf(
+                "armeabi-v7a",
+                "x86",
+                "x86_64",
+                "arm64-v8a"
+            )
+        }
+    }
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include(
+                "x86",
+                "x86_64",
+                "armeabi-v7a",
+                "arm64-v8a"
+            )
+            isUniversalApk = true
+        }
     }
 
     buildTypes {

@@ -34,4 +34,5 @@
     <string name="fecha_inicio">Fecha inicio</string>
     <string name="fecha_final">Fecha final</string>
     <string name="web_Sala">Web de la sala</string>
+    <string name="pagina_web">Página web</string>
 </resources>
