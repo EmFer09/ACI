@@ -32,7 +32,7 @@ public class EventosAdapter extends RecyclerView.Adapter<EventosAdapter.EventosV
         public EventosViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            titulo = itemView.findViewById(R.id.tituloEventoFicha);
+            titulo = itemView.findViewById(R.id.tituloEventoLista);
             sala = itemView.findViewById(R.id.nombreSalaFichaEv);
             fechaInicio = itemView.findViewById(R.id.diaEvento);
             fechaFinal = itemView.findViewById(R.id.fechaFinalEv);
@@ -83,7 +83,7 @@ public class EventosAdapter extends RecyclerView.Adapter<EventosAdapter.EventosV
         });
     }
 
-    // Devuelve el número de eventos de la lista
+    // Devuelve el número de eventos de la lista porque el RecyclerView necesita saber cuántos habrá para representarlos
     @Override
     public int getItemCount() {
         return listaEventos.size();

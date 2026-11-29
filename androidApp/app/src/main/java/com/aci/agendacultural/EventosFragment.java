@@ -69,7 +69,9 @@ public class EventosFragment extends Fragment {
         listaEventos = new ArrayList<>(); // se inicializa una lista vacía que almacenará los objs recibidos por la API
         lista_eventos.setLayoutManager(
                 new LinearLayoutManager(requireContext()));
+
         adapter = new EventosAdapter(listaEventos, evento -> { // se llama al adapter creado en EventosAdapter
+
             FichaEventoDialogFragment dialog = FichaEventoDialogFragment.newInstance(evento.getEventoId()); // para mostrar el dialog
             dialog.show(getParentFragmentManager(), FichaEventoDialogFragment.TAG);
         });

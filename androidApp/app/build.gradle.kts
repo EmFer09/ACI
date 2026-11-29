@@ -26,7 +26,7 @@ android {
             )
         }
     }
-    splits {
+    /*splits {
         abi {
             isEnable = true
             reset()
@@ -38,7 +38,7 @@ android {
             )
             isUniversalApk = true
         }
-    }
+    }*/
 
     buildTypes {
         release {
