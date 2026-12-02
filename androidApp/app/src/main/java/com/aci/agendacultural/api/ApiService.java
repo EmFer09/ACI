@@ -35,13 +35,21 @@ public interface ApiService {
     @GET("api/salas/categoria/{categoria}")
     Call<List<Salas>> findSalasByCategoria(@Path("categoria") String categoria);
 
-    //filtrar por sala (para el Dialog de fichaSala)
+    //filtrar eventos por sala (para el Dialog de fichaSala)
     @GET("api/eventos/sala/{salaId}")
     Call<List<Eventos>> findBySala(@Path("salaId") int salaId);
 
     // filtrar eventos por fecha
     @GET("api/eventos/fecha/{fechaIntroducida}")
     Call<List<Eventos>> findByFecha(@Path("fechaIntroducida") String fecha);
+
+    // filtrar por nombre (para las fichas)
+    @GET("api/eventos/evento/{nombre}")
+    Call<List<Eventos>> findByNombre(@Path("nombre") String nombre);
+
+    // para recuperar los datos de las salas
+    @GET("api/salas/{id}")
+    Call<Salas> findSalaById(@Path("id") int id);
 
     //faltan los favoritos y los datos del perfil de usuario !!!!
 }

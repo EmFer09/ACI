@@ -27,4 +27,5 @@ public interface EventosRepository extends JpaRepository<Eventos, Integer> { //<
             AND e.fechaInicio = :fecha)
     """)
     List<Eventos> findByFecha(@Param("fecha") LocalDate fecha);
+    List<Eventos> findByNombre(String nombre);
 } 

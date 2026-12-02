@@ -72,7 +72,7 @@ public class EventosFragment extends Fragment {
 
         adapter = new EventosAdapter(listaEventos, evento -> { // se llama al adapter creado en EventosAdapter
 
-            FichaEventoDialogFragment dialog = FichaEventoDialogFragment.newInstance(evento.getEventoId()); // para mostrar el dialog
+            FichaEventoDialogFragment dialog = FichaEventoDialogFragment.newInstance(evento.getNombre()); // para mostrar el dialog
             dialog.show(getParentFragmentManager(), FichaEventoDialogFragment.TAG);
         });
         lista_eventos.setAdapter(adapter); // asocio el adapter al ListView (elemento xml) para mostrar los objetos de listaEventos

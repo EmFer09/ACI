@@ -39,4 +39,8 @@ public class EventosService {
         return eventosRepository.findByFecha(fecha);
     }
 
+    public List<Eventos> getByNombre(String nombre){
+        return eventosRepository.findByNombre(nombre);
+    }
+
 }

@@ -73,6 +73,15 @@ public class SalasFragment extends Fragment {
         adapter = new SalasAdapter(requireContext(), R.layout.item_salas, listaSalas);
         lista_salas.setAdapter(adapter);
 
+        // añado un onClickListener para que se abra el dialog de las salas al seleccionar una
+        lista_salas.setOnItemClickListener(((parent, itemView, position, id) -> {
+            Salas sala = listaSalas.get(position);
+
+            FichaSalaDialogFragment dialog = FichaSalaDialogFragment.newInstance(sala.getSalaId());
+
+            dialog.show(getParentFragmentManager(), FichaSalaDialogFragment.TAG);
+        }));
+
         filtroCategorias = view.findViewById(R.id.filtro_botones_pelis_expos);
 
         RetrofitClient retrofitClient = new RetrofitClient();
@@ -88,9 +97,5 @@ public class SalasFragment extends Fragment {
                 }
             }
         });
-
-
-
-
     }
 }

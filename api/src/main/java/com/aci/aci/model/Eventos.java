@@ -17,8 +17,8 @@ public class Eventos {
     // para la tabla Eventos creo las columnas correspondientes
     @Id // el dato a continuación (eventoId) es la PK de la tabla
     @GeneratedValue(strategy = GenerationType.IDENTITY) //indica que este valor se genera autom. desde MySQL
+    
     private int eventoId;
-
     private String nombre;
     
     // en la app quiero que se muestre el nombre de la sala, no el ID entonces hay que hacer un inner join con la tabla Salas para obtener el nombre
