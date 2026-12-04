@@ -43,7 +43,7 @@ public interface ApiService {
     @GET("api/eventos/fecha/{fechaIntroducida}")
     Call<List<Eventos>> findByFecha(@Path("fechaIntroducida") String fecha);
 
-    // filtrar por nombre (para las fichas)
+    // filtrar por nombre (para las fichas) (al final por Id no porque las pelis tienen muchos registros de la misma peli)
     @GET("api/eventos/evento/{nombre}")
     Call<List<Eventos>> findByNombre(@Path("nombre") String nombre);
 

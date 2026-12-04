@@ -1,8 +1,10 @@
 package com.aci.agendacultural.adapter;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -27,7 +29,8 @@ public class EventosAdapter extends RecyclerView.Adapter<EventosAdapter.EventosV
     // ViewHolder para que se cargue el item_eventos y cada elemento se rellene con info de la api
     public static class EventosViewHolder extends RecyclerView.ViewHolder {
 
-        TextView titulo, sala, fechaInicio, fechaFinal, separador, hora;
+        TextView titulo, sala, fechaInicio, fechaFinal, separador;
+        LinearLayout horasContainer;
 
         public EventosViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -37,7 +40,7 @@ public class EventosAdapter extends RecyclerView.Adapter<EventosAdapter.EventosV
             fechaInicio = itemView.findViewById(R.id.diaEvento);
             fechaFinal = itemView.findViewById(R.id.fechaFinalEv);
             separador = itemView.findViewById(R.id.separadorFechas);
-            hora = itemView.findViewById(R.id.horaEvento);
+            horasContainer = itemView.findViewById(R.id.horasContainer);
         }
     }
 
@@ -70,12 +73,28 @@ public class EventosAdapter extends RecyclerView.Adapter<EventosAdapter.EventosV
             holder.separador.setVisibility(View.GONE);
         }
 
-        if (eventos.getHora() != null) {
-            holder.hora.setText(eventos.getHora());
-            holder.hora.setVisibility(View.VISIBLE);
-        } else {
-            holder.hora.setVisibility(View.GONE);
+        holder.horasContainer.removeAllViews();
+
+        if (eventos.getHora() != null) { // creo el textview de las horas desde aquí para que salgan en una lista horizontal
+
+            TextView tvHora = new TextView(holder.itemView.getContext());
+
+            tvHora.setText(eventos.getHora());
+            tvHora.setTextSize(12);
+
+            LinearLayout.LayoutParams params =
+                    new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                    );
+
+            params.setMargins(12, 0, 0, 0);
+
+            tvHora.setLayoutParams(params);
+
+            holder.horasContainer.addView(tvHora);
         }
+
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onEventoClick(eventos);

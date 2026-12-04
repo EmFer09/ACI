@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,12 +17,16 @@ import com.aci.agendacultural.api.RetrofitClient;
 import com.aci.agendacultural.model.Eventos;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+
+import java.util.HashSet;
+import java.util.Set;
 
 
 public class EventosFragment extends Fragment {
@@ -47,7 +52,23 @@ public class EventosFragment extends Fragment {
                 // cuando encuentre los eventos hay que limpiar la lista antes creada para poblarla con lo encontrado
                 if (response.isSuccessful() && response.body() != null) {
                     listaEventos.clear();
-                    listaEventos.addAll(response.body());
+                   // para que se guarden solo los nombres (un evento por nombre, no por id xq salen mil pelis)
+                    Set<String> nombres = new HashSet<>();
+                    LocalDate hoy = LocalDate.now(); // para que en la pantalla eventos solo se muestren eventos futuros
+
+                    for (Eventos evento : response.body()) {
+                        LocalDate inicio = LocalDate.parse(evento.getFechaInicio());
+                        boolean esFuturo;
+
+                        if (evento.getCategoria().equals("expo")) {
+                            LocalDate fin = LocalDate.parse(evento.getFechaFinal());
+                            esFuturo = !fin.isBefore(hoy);
+                        } else {
+                            esFuturo = !inicio.isBefore(hoy);
+                        } if (esFuturo && nombres.add(evento.getNombre())) {
+                            listaEventos.add(evento);
+                        }
+                    }
                     adapter.notifyDataSetChanged(); // avisa al adapter que hay datos nuevos y debe actualizar la vista
                 }
             }
@@ -75,7 +96,7 @@ public class EventosFragment extends Fragment {
             FichaEventoDialogFragment dialog = FichaEventoDialogFragment.newInstance(evento.getNombre()); // para mostrar el dialog
             dialog.show(getParentFragmentManager(), FichaEventoDialogFragment.TAG);
         });
-        lista_eventos.setAdapter(adapter); // asocio el adapter al ListView (elemento xml) para mostrar los objetos de listaEventos
+        lista_eventos.setAdapter(adapter); // asocio el adapter al RecycleView (elemento xml) para mostrar los objetos de listaEventos
 
         // ahora se carga retrofit
         RetrofitClient retrofitClient = new RetrofitClient();
@@ -91,9 +112,6 @@ public class EventosFragment extends Fragment {
                 }
             }
         });
-
         return vista;
-
-
     }
 }
