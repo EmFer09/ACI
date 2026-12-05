@@ -6,7 +6,6 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 
 import androidx.fragment.app.DialogFragment;
-import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -24,7 +23,11 @@ import com.google.android.material.button.MaterialButtonToggleGroup;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -41,6 +44,7 @@ public class ListaEventosDialogFragment extends DialogFragment {
     private EventosAdapter adapter;
     private ApiService apiService;
     private MaterialButtonToggleGroup filtroCategorias;
+    private Map<String, List<String>> horariosPorEvento;
 
 
     public ListaEventosDialogFragment() {
@@ -66,7 +70,29 @@ public class ListaEventosDialogFragment extends DialogFragment {
 
                 if (response.isSuccessful() && response.body() != null) {
                     listaEventos.clear();
-                    listaEventos.addAll(response.body());
+
+
+                    // como en eventos guardo nombre en un hash para que no salgan todos los registros de una misma película
+                    Set<String> nombres = new HashSet<>();
+
+                    for (Eventos evento : response.body()) {
+
+                        LocalDate inicio = LocalDate.parse(evento.getFechaInicio());
+                        boolean aplicaFecha = false;
+
+                        if ("película".equals(evento.getCategoria())) {
+                            aplicaFecha = fechaSeleccionada.isEqual(inicio);
+
+                        } else if ("expo".equals(evento.getCategoria())) {
+                            // ahora se calcula si hay alguna exposición en la fechaSeleccionada (metodo parecido al que hice ne CalendarFragment)
+                            LocalDate fin = LocalDate.parse(evento.getFechaFinal());
+                            aplicaFecha = !fechaSeleccionada.isBefore(inicio) && !fechaSeleccionada.isAfter(fin);
+                        }
+
+                        if (aplicaFecha && nombres.add(evento.getNombre())) {
+                            listaEventos.add(evento);
+                        }
+                    }
                     adapter.notifyDataSetChanged();
                 }
             }
@@ -96,6 +122,8 @@ public class ListaEventosDialogFragment extends DialogFragment {
         filtroCategorias = vista.findViewById(R.id.filtro_botones_pelis_expos);
 
         listaEventos = new ArrayList<>();
+        horariosPorEvento = new HashMap<>();
+
         lista_eventos.setLayoutManager(
                 new LinearLayoutManager(requireContext()));
 
@@ -104,7 +132,7 @@ public class ListaEventosDialogFragment extends DialogFragment {
             FichaEventoDialogFragment dialog = FichaEventoDialogFragment.newInstance(evento.getNombre()); // para mostrar el dialog
             dialog.show(getParentFragmentManager(), FichaEventoDialogFragment.TAG);
         });
-        lista_eventos.setAdapter(adapter); // asocio el adapter al ListView (elemento xml) para mostrar los objetos de listaEventos
+        lista_eventos.setAdapter(adapter); // asocio el adapter al View
 
         // ahora se carga retrofit
         RetrofitClient retrofitClient = new RetrofitClient();

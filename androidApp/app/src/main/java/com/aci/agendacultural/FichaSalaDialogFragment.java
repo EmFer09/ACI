@@ -22,8 +22,11 @@ import com.aci.agendacultural.api.RetrofitClient;
 import com.aci.agendacultural.model.Eventos;
 import com.aci.agendacultural.model.Salas;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -106,7 +109,29 @@ public class FichaSalaDialogFragment extends DialogFragment {
             public void onResponse(Call<List<Eventos>> call, Response<List<Eventos>> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     listaEventos.clear();
-                    listaEventos.addAll(response.body());
+                    listaEventos.clear();
+
+                    Set<String> nombres = new HashSet<>();
+                    LocalDate hoy = LocalDate.now();
+
+                    for (Eventos evento : response.body()) {
+
+                        LocalDate inicio = LocalDate.parse(evento.getFechaInicio());
+                        boolean esFuturo = false;
+
+                        if ("película".equals(evento.getCategoria())) {
+                            esFuturo = !inicio.isBefore(hoy);
+
+                        } else if ("expo".equals(evento.getCategoria())) {
+                            LocalDate fin = LocalDate.parse(evento.getFechaFinal());
+                            esFuturo = !fin.isBefore(hoy);
+                        }
+
+                        if (esFuturo && nombres.add(evento.getNombre())) {
+                            listaEventos.add(evento);
+                        }
+                    }
+
                     adapter.notifyDataSetChanged();
                 }
             }

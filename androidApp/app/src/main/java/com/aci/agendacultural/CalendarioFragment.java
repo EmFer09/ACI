@@ -81,7 +81,7 @@ public class CalendarioFragment extends Fragment {
         for (Eventos evento : listaEventos) {
             if (eventoFecha(evento, fecha)) { // usa el metodo antes creado que mira si las exposiciones coinciden con la fecha seleccionada
                 eventosDia.add(evento);
-            } else if (evento.getCategoria().equals("pelicula") && fecha.isEqual(LocalDate.parse((evento.getFechaInicio())))) {
+            } else if (evento.getCategoria().equals("película") && fecha.isEqual(LocalDate.parse((evento.getFechaInicio())))) {
                 eventosDia.add(evento);
             }
         }

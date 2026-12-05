@@ -107,7 +107,7 @@ public class EventosFragment extends Fragment {
             if (isChecked) {
                 if (checkedId == R.id.boton_expos) {
                     cargarEventos("expo");
-                } else if (checkedId == R.id.boton_pelis) { // luego arreglar pelis xq sale fatal, mil veces la misma peli etc
+                } else if (checkedId == R.id.boton_pelis) {
                     cargarEventos("película");
                 }
             }
