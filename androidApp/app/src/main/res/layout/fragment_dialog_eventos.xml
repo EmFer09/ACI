@@ -42,8 +42,8 @@
             <!-- que este textview lleve a la ficha de la sala-->
 
             <ImageView
-                android:layout_width="150dp"
-                android:layout_height="60dp"
+                android:layout_width="140dp"
+                android:layout_height="50dp"
                 android:contentDescription="@null"
                 android:src="@drawable/violetas"
                 app:layout_constraintTop_toBottomOf="@id/nombreSalaFichaEv"

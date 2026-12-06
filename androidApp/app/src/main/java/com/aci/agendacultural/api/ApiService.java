@@ -2,13 +2,16 @@ package com.aci.agendacultural.api;
 
 import com.aci.agendacultural.model.Eventos;
 import com.aci.agendacultural.model.Salas;
+import com.aci.agendacultural.model.Usuario;
 
 import java.util.List;
 import java.util.Map;
 
 import okhttp3.ResponseBody;
 import retrofit2.Call;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
+import retrofit2.http.PUT;
 import retrofit2.http.Path;
 import retrofit2.http.Body;
 import retrofit2.http.POST;
@@ -19,12 +22,28 @@ public interface ApiService {
 
     //iniciar sesión
     @POST("api/usuario/login")
-    Call<ResponseBody> checkUser(@Body Map<String, String> datos);
+    Call<Map<String, Object>> checkUser(@Body Map<String, String> datos);
+
+    // encontrar usuario por ID
+    @GET("api/usuario/{userId}")
+    Call<Map<String, Object>> findUsuarioById(@Path("userId") int userId);
+
+    // cambiar contraseña
+    @PUT("api/usuario/{userId}/contrasena")
+    Call<ResponseBody> changePassword(@Path("userId") int userId, @Body Map<String, String> datos);
+
+    // eliminar usuario
+    @DELETE("api/usuario/{userId}")
+    Call<Void> deleteUsuario(@Path("userId") int userId);
+
+    // crear usuario
+    @POST("api/usuario")
+    Call<Usuario> createUsuario(@Body Usuario usuario);
 
     @GET("api/eventos")
     public Call<List<Eventos>> findAll();
 
-    //encontrar evento por id
+    //encontrar evento por ID
     @GET("api/eventos/evento/{eventoId}")
     Call<Eventos> findById(@Path("eventoId") int eventoId);
 
@@ -51,5 +70,5 @@ public interface ApiService {
     @GET("api/salas/{id}")
     Call<Salas> findSalaById(@Path("id") int id);
 
-    //faltan los favoritos y los datos del perfil de usuario !!!!
+    //faltan los favoritos
 }

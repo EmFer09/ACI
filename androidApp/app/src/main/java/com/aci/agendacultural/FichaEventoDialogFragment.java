@@ -8,6 +8,7 @@ import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -42,6 +43,8 @@ public class FichaEventoDialogFragment extends DialogFragment {
     private HorariosAdapter adapter;
     private ArrayList<Eventos> recyclerHoras;
 
+    private Button botonCorazon;
+
 
     public static FichaEventoDialogFragment newInstance(String nombreEvento) {
 
@@ -72,6 +75,9 @@ public class FichaEventoDialogFragment extends DialogFragment {
         descripcionEvento = vista.findViewById(R.id.descripcionEvento);
         fechaFinal = vista.findViewById(R.id.fechaFinalEv);
         fechaInicio = vista.findViewById(R.id.diaEvento);
+        botonCorazon = vista.findViewById(R.id.boton_corazon);
+
+        botonCorazon.setOnClickListener(v -> guardarFavorito()); // preparo el botón
 
         tituloEvento.setText(nombreEvento); // asignamos el nombre al elemento título en el xml
 
@@ -126,9 +132,14 @@ public class FichaEventoDialogFragment extends DialogFragment {
                 throwable.printStackTrace();
             }
         });
-
-
         return dialog;
+    }
+
+    // creo el metodo para que el botón guarde en favoritos
+    private void guardarFavorito() {
+
+        // cuando se guarde: Toast.makeText(requireContext(), "Guardado con éxito", Toast.LENGTH_SHORT).show();
+        // y si ya está guardado: Toast.makeText(requireContext(), "Este evento ya está en favoritos", Toast.LENGTH_SHORT).show();
     }
 
     // ahora para configurar cómo se va a ver el dialog

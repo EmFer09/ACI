@@ -57,20 +57,51 @@
                 android:id="@+id/info_usuario"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:textSize="18sp"
                 android:text="@string/info_usuario" />
 
-            <TextView
-                android:id="@+id/nombre_usuario"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                tools:text="Nombre de usuario: xxxxxxxxxxxxxxxx" />
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nombre_usuario"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:id="@+id/nombre_usuario"
+                    android:text="@string/nom_usuario"
+                     />
+
+            </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp">
 
             <TextView
-                android:id="@+id/email_usuario"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                tools:text="Email: xxxxxxxxxxxxxxxx" />
+                android:text="@string/email" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/email_usuario"
+                android:text="@string/email_email_com"
+                android:layout_marginStart="4dp" />
+
+
+        </LinearLayout>
 
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:layout_width="match_parent"

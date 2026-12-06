@@ -50,14 +50,14 @@
             android:id="@+id/boton_expos"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/filtro_expos" />
+            android:text="@string/menu_eventos" />
 
         <com.google.android.material.button.MaterialButton
             style="?attr/materialButtonOutlinedStyle"
             android:id="@+id/boton_pelis"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/filtro_pelis" />
+            android:text="@string/menu_salas" />
     </com.google.android.material.button.MaterialButtonToggleGroup>
 
     <ListView

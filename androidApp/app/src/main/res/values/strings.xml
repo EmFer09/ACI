@@ -36,7 +36,10 @@
     <string name="web_Sala">Web de la sala</string>
     <string name="pagina_web">Página web</string>
     <string name="cartel_calendario">Selecciona un día para ver qué hay</string>
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="lista_eventos_dialog">¿Qué planes hay hoy?</string>
+    <string name="nombre_usuario">Nombre de usuario:</string>
+    <string name="nom_usuario">nom_usuario</string>
+    <string name="email_email_com">email@email.com</string>
+    <string name="email">Email:</string>
 </resources>

@@ -12,8 +12,8 @@ public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    
     private Integer userId;
-
     private String userName;
     private String email;
     private String contrasenyaHash;
@@ -24,6 +24,10 @@ public class Usuario {
         this.userName = userName;
         this.email = email;
         this.contrasenyaHash = contrasenyaHash;
+    }
+
+    public Integer getUserId() {
+        return userId;
     }
 
     public String getUserName() {

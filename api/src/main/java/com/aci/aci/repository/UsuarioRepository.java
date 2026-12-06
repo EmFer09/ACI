@@ -9,6 +9,6 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
     
     Optional<Usuario> findByEmail(String email);
 
-    //create ya viene cargado por el JpaRepository no hace falta declararlo aquí tb y lo de las contraseñas lo lleva BCrypt
+    //create y findById ya viene cargado por el JpaRepository no hace falta declararlo aquí tb y lo de las contraseñas lo lleva BCrypt
 
 }
