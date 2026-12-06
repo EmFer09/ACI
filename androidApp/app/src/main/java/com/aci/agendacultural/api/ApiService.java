@@ -1,6 +1,7 @@
 package com.aci.agendacultural.api;
 
 import com.aci.agendacultural.model.Eventos;
+import com.aci.agendacultural.model.Favoritos;
 import com.aci.agendacultural.model.Salas;
 import com.aci.agendacultural.model.Usuario;
 
@@ -15,6 +16,7 @@ import retrofit2.http.PUT;
 import retrofit2.http.Path;
 import retrofit2.http.Body;
 import retrofit2.http.POST;
+import retrofit2.http.Query;
 
 // interfaz donde definir métodos que serán usados en las network transactions (los endpoints de la API)
 
@@ -70,5 +72,23 @@ public interface ApiService {
     @GET("api/salas/{id}")
     Call<Salas> findSalaById(@Path("id") int id);
 
-    //faltan los favoritos
+    // favoritos
+
+    // consultar favoritos de un usuario
+    @GET("api/favoritos/usuario/{usuarioId}")
+    Call<List<Favoritos>> getFavoritos(@Path("usuarioId") int usuarioId);
+
+    // añadir favorito
+    @POST("api/favoritos/usuario/{usuarioId}/evento")
+    Call<Favoritos> addFavorito(
+            @Path("usuarioId") int usuarioId,
+            @Query("nombre") String nombre
+    );
+
+    // eliminar favorito
+    @DELETE("api/favoritos/usuario/{usuarioId}/evento")
+    Call<Void> deleteFavorito(
+            @Path("usuarioId") int usuarioId,
+            @Query("nombre") String nombre
+    );
 }

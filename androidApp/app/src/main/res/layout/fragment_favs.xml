@@ -35,7 +35,7 @@
 
     <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/filtro_botones_pelis_expos"
-        android:layout_width="245dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         app:layout_constraintTop_toBottomOf="@id/violetas"
@@ -43,6 +43,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:singleSelection="true"
         app:selectionRequired="true"
+        android:scaleType="fitCenter"
         app:checkedButton="@id/boton_expos"
         >
         <com.google.android.material.button.MaterialButton

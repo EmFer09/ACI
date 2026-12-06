@@ -39,7 +39,6 @@
                 android:layout_marginTop="8dp"
                 android:textSize="22sp"
                 />
-            <!-- que este textview lleve a la ficha de la sala-->
 
             <ImageView
                 android:layout_width="140dp"
@@ -56,21 +55,26 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center"
+                android:layout_marginEnd="12dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintBottom_toBottomOf="@id/violetasEv"
                 app:layout_constraintTop_toTopOf="@id/violetasEv">
-                <Button
+                <ImageButton
                     android:id="@+id/boton_corazon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:backgroundTint="@android:color/transparent"
-                    android:drawableTop="@drawable/corazon"
-                    android:text="@string/guardar"
+                    android:src="@drawable/corazon_vacio"
                     android:textColor="#706D69"
                     android:textSize="12sp"
                     android:drawablePadding="2dp"
                     android:elevation="0dp"
                     android:stateListAnimator="@null" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/guardar"
+                    android:textStyle="bold" />
             </LinearLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout

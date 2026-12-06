@@ -1,15 +1,19 @@
 package com.aci.agendacultural;
 
 import android.app.Dialog;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
-import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,10 +25,15 @@ import com.aci.agendacultural.adapter.HorariosAdapter;
 import com.aci.agendacultural.api.ApiService;
 import com.aci.agendacultural.api.RetrofitClient;
 import com.aci.agendacultural.model.Eventos;
+import com.aci.agendacultural.model.Favoritos;
+import com.aci.agendacultural.model.Salas;
+import com.aci.agendacultural.model.Usuario;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -43,7 +52,10 @@ public class FichaEventoDialogFragment extends DialogFragment {
     private HorariosAdapter adapter;
     private ArrayList<Eventos> recyclerHoras;
 
-    private Button botonCorazon;
+    private ImageButton botonCorazon;
+    private int userId;
+    private boolean esFavorito = false;
+    private String nombreEvento;
 
 
     public static FichaEventoDialogFragment newInstance(String nombreEvento) {
@@ -66,7 +78,12 @@ public class FichaEventoDialogFragment extends DialogFragment {
 
         Dialog dialog = new Dialog(requireContext());
         dialog.setContentView(vista);
-        String nombreEvento = getArguments().getString(ARG_EVENTO_NOMBRE); // se recupera el nombre
+
+        nombreEvento = getArguments().getString(ARG_EVENTO_NOMBRE); // se recupera el evento
+        SharedPreferences preferencias = requireContext()           // se recupera el usuario
+                .getSharedPreferences("sesion", Context.MODE_PRIVATE);
+
+        userId = preferencias.getInt("userId", -1);
 
 
         // ahora poblamos la ficha con los datos del evento
@@ -78,6 +95,7 @@ public class FichaEventoDialogFragment extends DialogFragment {
         botonCorazon = vista.findViewById(R.id.boton_corazon);
 
         botonCorazon.setOnClickListener(v -> guardarFavorito()); // preparo el botón
+        consultarFavorito();
 
         tituloEvento.setText(nombreEvento); // asignamos el nombre al elemento título en el xml
 
@@ -138,8 +156,106 @@ public class FichaEventoDialogFragment extends DialogFragment {
     // creo el metodo para que el botón guarde en favoritos
     private void guardarFavorito() {
 
-        // cuando se guarde: Toast.makeText(requireContext(), "Guardado con éxito", Toast.LENGTH_SHORT).show();
-        // y si ya está guardado: Toast.makeText(requireContext(), "Este evento ya está en favoritos", Toast.LENGTH_SHORT).show();
+        RetrofitClient retrofitClient = new RetrofitClient();
+        ApiService apiService = retrofitClient.getApi();
+
+        if (!esFavorito) {
+
+            // añadir a favoritos
+            Call<Favoritos> llamada = apiService.addFavorito(userId, nombreEvento);
+
+            llamada.enqueue(new Callback<Favoritos>() {
+                @Override
+                public void onResponse(Call<Favoritos> call, Response<Favoritos> response) {
+                    Log.d("FAVORITOS", "Código HTTP: " + response.code());
+                    if (response.isSuccessful()) {
+                        esFavorito = true;
+                        botonCorazon.setImageResource(R.drawable.corazon);
+
+                        Toast.makeText(requireContext(), "Guardado en favoritos", Toast.LENGTH_SHORT).show();
+                    }  else {
+                        try {
+                            Log.e("FAVORITOS", "Error: " + response.errorBody().string());
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+
+                        Toast.makeText(requireContext(),
+                                "Error al guardar: " + response.code(),
+                                Toast.LENGTH_LONG).show();
+                    }
+                }
+
+
+                @Override
+                public void onFailure(Call<Favoritos> call, Throwable throwable) {
+                    throwable.printStackTrace();
+                    Toast.makeText(requireContext(), "Error al guardar el favorito", Toast.LENGTH_SHORT).show();
+                }
+            });
+
+        } else {
+
+            // eliminar de favoritos
+            Call<Void> llamada = apiService.deleteFavorito(userId, nombreEvento);
+
+            llamada.enqueue(new Callback<Void>() {
+                @Override
+                public void onResponse(Call<Void> call, Response<Void> response) {
+
+                    if (response.isSuccessful()) {
+                        esFavorito = false;
+                        botonCorazon.setImageResource(R.drawable.corazon_vacio);
+
+                        Toast.makeText(requireContext(), "Eliminado de favoritos", Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<Void> call, Throwable throwable) {
+                    throwable.printStackTrace();
+                    Toast.makeText(requireContext(), "Error al eliminar el favorito", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+    }
+
+    // consultar si ese evento ya es favorito
+    private void consultarFavorito() {
+        if (userId == -1) {
+            return;
+        }
+
+        RetrofitClient retrofitClient = new RetrofitClient();
+        ApiService apiService = retrofitClient.getApi();
+
+        Call<List<Favoritos>> llamada = apiService.getFavoritos(userId);
+
+        llamada.enqueue(new Callback<List<Favoritos>>() {
+            @Override
+            public void onResponse(Call<List<Favoritos>> call, Response<List<Favoritos>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    esFavorito = false;
+                    for (Favoritos favorito : response.body()) {
+                        if (favorito.getEvento().getNombre().equals(nombreEvento)) {
+                            esFavorito = true;
+                            break;
+                        }
+                    }
+                     if (esFavorito) { // si es favorito rellena el corazón, si no queda vacío
+                        botonCorazon.setImageResource(R.drawable.corazon);
+                    } else {
+                        botonCorazon.setImageResource(R.drawable.corazon_vacio);
+                    }
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<Favoritos>> call, Throwable throwable) {
+                throwable.printStackTrace();
+            }
+        });
+
     }
 
     // ahora para configurar cómo se va a ver el dialog

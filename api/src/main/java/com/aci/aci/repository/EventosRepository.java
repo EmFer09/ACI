@@ -6,6 +6,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.time.LocalDate;
+import java.util.Optional;
 
 @Repository
 public interface EventosRepository extends JpaRepository<Eventos, Integer> { //<Eventos, int> porque coge el eventosID que es de tipo int
@@ -28,4 +29,6 @@ public interface EventosRepository extends JpaRepository<Eventos, Integer> { //<
     """)
     List<Eventos> findByFecha(@Param("fecha") LocalDate fecha);
     List<Eventos> findByNombre(String nombre);
+
+    Optional<Eventos> findTopByNombreOrderByFechaInicioDesc(String nombre); // devuelve el primer resultado de los eventos por nombre  y ordenados en fecha descendiente (=la más lejana)
 } 
