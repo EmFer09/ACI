@@ -4,6 +4,8 @@ import android.media.quality.ActiveProcessingPicture;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,7 +27,7 @@ import retrofit2.Response;
 
 
 public class SalasFragment extends Fragment {
-    private ListView lista_salas; // elemento en el xml
+    private RecyclerView lista_salas; // elemento en el xml
     private List<Salas> listaSalas; // lista de objetos de la clase Salas(model)
     private SalasAdapter adapter;
     private ApiService apiService;
@@ -69,18 +71,20 @@ public class SalasFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         lista_salas = view.findViewById(R.id.lista_salas);
+
         listaSalas = new ArrayList<>();
-        adapter = new SalasAdapter(requireContext(), R.layout.item_salas, listaSalas);
-        lista_salas.setAdapter(adapter);
+
+        lista_salas.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         // añado un onClickListener para que se abra el dialog de las salas al seleccionar una
-        lista_salas.setOnItemClickListener(((parent, itemView, position, id) -> {
-            Salas sala = listaSalas.get(position);
-
-            FichaSalaDialogFragment dialog = FichaSalaDialogFragment.newInstance(sala.getSalaId());
+        adapter = new SalasAdapter(listaSalas, sala -> {
+            FichaSalaDialogFragment dialog =
+                    FichaSalaDialogFragment.newInstance(sala.getSalaId());
 
             dialog.show(getParentFragmentManager(), FichaSalaDialogFragment.TAG);
-        }));
+        });
+
+        lista_salas.setAdapter(adapter);
 
         filtroCategorias = view.findViewById(R.id.filtro_botones_pelis_expos);
 

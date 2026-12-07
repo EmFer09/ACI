@@ -1,6 +1,8 @@
 package com.aci.agendacultural;
 
 import android.app.Dialog;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -8,7 +10,9 @@ import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
+import android.widget.ImageButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,6 +25,7 @@ import com.aci.agendacultural.api.ApiService;
 import com.aci.agendacultural.api.RetrofitClient;
 import com.aci.agendacultural.model.Eventos;
 import com.aci.agendacultural.model.Salas;
+import com.aci.agendacultural.model.SalasFavoritas;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -41,9 +46,16 @@ public class FichaSalaDialogFragment extends DialogFragment {
     private TextView web;
     private static final String ARG_SALA_ID = "salaId";
 
+    private ImageButton botonCorazon;
+    private int usuarioId;
+    private int salaId;
+    private boolean esSalaFavorita = false;
+
 
     private EventosAdapter adapter;
     private ArrayList<Eventos> listaEventos;
+
+    private ApiService apiService;
 
     public static FichaSalaDialogFragment newInstance(int salaId) {
         FichaSalaDialogFragment dialog = new FichaSalaDialogFragment();
@@ -64,11 +76,27 @@ public class FichaSalaDialogFragment extends DialogFragment {
 
         Dialog dialog = new Dialog(requireContext());
         dialog.setContentView(vista);
-        int salaId = getArguments().getInt(ARG_SALA_ID);
+
+        salaId = requireArguments().getInt(ARG_SALA_ID);
+
+        SharedPreferences preferencias = requireContext()
+                .getSharedPreferences("sesion", Context.MODE_PRIVATE);
+
+        usuarioId = preferencias.getInt("userId", -1);
+
+        // inicializo retrofit antes de nada
+        RetrofitClient retrofitClient = new RetrofitClient();
+        apiService = retrofitClient.getApi();
 
         nombreSala = vista.findViewById(R.id.nombreSalaFichaEv);
         direccion = vista.findViewById(R.id.direccionEvento);
         web = vista.findViewById(R.id.webSala);
+        botonCorazon = vista.findViewById(R.id.boton_corazon);
+
+        consultarFavorito(); // consulta si ya está en fav o no
+
+        botonCorazon.setOnClickListener(v -> guardarSalaFav()); // preparo el botón
+
 
         RecyclerView recyclerView = vista.findViewById(R.id.lista_eventos_salas);
         listaEventos = new ArrayList<>();
@@ -77,10 +105,8 @@ public class FichaSalaDialogFragment extends DialogFragment {
             FichaEventoDialogFragment dialogo = FichaEventoDialogFragment.newInstance(evento.getNombre());
             dialogo.show(getParentFragmentManager(), FichaEventoDialogFragment.TAG);
         });
-        recyclerView.setAdapter(adapter);
 
-        RetrofitClient retrofitClient = new RetrofitClient();
-        ApiService apiService = retrofitClient.getApi();
+        recyclerView.setAdapter(adapter);
 
         // primero se recuperan los datos de esa sala
         Call<Salas> llamadaSala = apiService.findSalaById(salaId);
@@ -92,7 +118,6 @@ public class FichaSalaDialogFragment extends DialogFragment {
                     nombreSala.setText(sala.getNombre());
                     web.setText(sala.getWeb());
                     direccion.setText((sala.getDireccion()));
-
                 }
             }
 
@@ -104,11 +129,11 @@ public class FichaSalaDialogFragment extends DialogFragment {
 
         // y luego los eventos para la lista de eventos en esa sala
         Call<List<Eventos>> llamadaEventos = apiService.findBySala(salaId); // se filtran los eventos por id de sala
+
         llamadaEventos.enqueue(new Callback<List<Eventos>>() {
             @Override
             public void onResponse(Call<List<Eventos>> call, Response<List<Eventos>> response) {
                 if (response.isSuccessful() && response.body() != null) {
-                    listaEventos.clear();
                     listaEventos.clear();
 
                     Set<String> nombres = new HashSet<>();
@@ -131,7 +156,6 @@ public class FichaSalaDialogFragment extends DialogFragment {
                             listaEventos.add(evento);
                         }
                     }
-
                     adapter.notifyDataSetChanged();
                 }
             }
@@ -143,6 +167,105 @@ public class FichaSalaDialogFragment extends DialogFragment {
         });
 
         return dialog;
+    }
+
+    // creo el metodo para que el botón guarde en favoritos
+    private void guardarSalaFav() {
+
+        RetrofitClient retrofitClient = new RetrofitClient();
+        apiService = retrofitClient.getApi();
+
+        if (!esSalaFavorita) {
+
+            // añadir a favoritos
+            Call<SalasFavoritas> llamada = apiService.addSalaFavorita(usuarioId, salaId);
+
+            llamada.enqueue(new Callback<SalasFavoritas>() {
+                @Override
+                public void onResponse(Call<SalasFavoritas> call, Response<SalasFavoritas> response) {
+
+                    if (response.isSuccessful()) {
+                        esSalaFavorita = true;
+                        botonCorazon.setImageResource(R.drawable.corazon);
+
+                        Toast.makeText(requireContext(), "Guardada en favoritos", Toast.LENGTH_SHORT).show();
+                    }  else {
+                        Toast.makeText(requireContext(),
+                                "Error al guardar: " + response.code(),
+                                Toast.LENGTH_LONG).show();
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<SalasFavoritas> call, Throwable throwable) {
+                    throwable.printStackTrace();
+                    Toast.makeText(requireContext(), "Error al guardar la sala en favoritos", Toast.LENGTH_SHORT).show();
+                }
+            });
+
+        } else {
+
+            // eliminar de favoritos
+            Call<Void> llamada = apiService.deleteSalaFavorita(usuarioId, salaId);
+
+            llamada.enqueue(new Callback<Void>() {
+                @Override
+                public void onResponse(Call<Void> call, Response<Void> response) {
+
+                    if (response.isSuccessful()) {
+                        esSalaFavorita = false;
+                        botonCorazon.setImageResource(R.drawable.corazon_vacio);
+
+                        Toast.makeText(requireContext(), "Eliminada de favoritos", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(requireContext(),
+                                "Error al eliminar: " + response.code(),
+                                Toast.LENGTH_LONG).show();
+                    }
+                }
+
+                @Override
+                public void onFailure(Call<Void> call, Throwable throwable) {
+                    throwable.printStackTrace();
+                    Toast.makeText(requireContext(), "Error al eliminar la sala favorita", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+    }
+
+    // consultar si ese evento ya es favorito
+    private void consultarFavorito() {
+        if (usuarioId == -1) {
+            return;
+        }
+
+        Call<List<SalasFavoritas>> llamada = apiService.getSalasFavoritas(usuarioId);
+
+        llamada.enqueue(new Callback<List<SalasFavoritas>>() {
+            @Override
+            public void onResponse(Call<List<SalasFavoritas>> call, Response<List<SalasFavoritas>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    esSalaFavorita = false;
+                    for (SalasFavoritas salaFav : response.body()) {
+                        if (salaFav.getSalaId() != null && salaFav.getSalaId() == salaId) {
+                            esSalaFavorita = true;
+                            break;
+                        }
+                    }
+                    if (esSalaFavorita) { // si es favorito rellena el corazón, si no queda vacío
+                        botonCorazon.setImageResource(R.drawable.corazon);
+                    } else {
+                        botonCorazon.setImageResource(R.drawable.corazon_vacio);
+                    }
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<SalasFavoritas>> call, Throwable throwable) {
+                throwable.printStackTrace();
+            }
+        });
+
     }
 
     @Override

@@ -3,6 +3,7 @@ package com.aci.agendacultural.api;
 import com.aci.agendacultural.model.Eventos;
 import com.aci.agendacultural.model.Favoritos;
 import com.aci.agendacultural.model.Salas;
+import com.aci.agendacultural.model.SalasFavoritas;
 import com.aci.agendacultural.model.Usuario;
 
 import java.util.List;
@@ -72,7 +73,17 @@ public interface ApiService {
     @GET("api/salas/{id}")
     Call<Salas> findSalaById(@Path("id") int id);
 
-    // favoritos
+    // recupera salas favs
+    @GET ("api/salas-favoritas/usuario/{usuarioId}")
+    Call<List<SalasFavoritas>> getSalasFavoritas(@Path("usuarioId") int usuarioId);
+
+    // añadir sala fav
+    @POST ("api/salas-favoritas/usuario/{usuarioId}/sala")
+    Call<SalasFavoritas> addSalaFavorita(@Path("usuarioId") int usuarioId, @Query("salaId") int salaId);
+
+    // eliminar sala fav
+    @DELETE("api/salas-favoritas/usuario/{usuarioId}/sala")
+    Call<Void> deleteSalaFavorita(@Path("usuarioId") int usuarioId, @Query("salaId") int salaId);
 
     // consultar favoritos de un usuario
     @GET("api/favoritos/usuario/{usuarioId}")
