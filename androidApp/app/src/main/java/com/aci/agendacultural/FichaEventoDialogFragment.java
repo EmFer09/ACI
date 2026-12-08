@@ -167,25 +167,18 @@ public class FichaEventoDialogFragment extends DialogFragment {
             llamada.enqueue(new Callback<Favoritos>() {
                 @Override
                 public void onResponse(Call<Favoritos> call, Response<Favoritos> response) {
-                    Log.d("FAVORITOS", "Código HTTP: " + response.code());
+
                     if (response.isSuccessful()) {
                         esFavorito = true;
                         botonCorazon.setImageResource(R.drawable.corazon);
 
                         Toast.makeText(requireContext(), "Guardado en favoritos", Toast.LENGTH_SHORT).show();
                     }  else {
-                        try {
-                            Log.e("FAVORITOS", "Error: " + response.errorBody().string());
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                        }
+                            Log.e("FAVORITOS", "Error: " + response.code());
 
-                        Toast.makeText(requireContext(),
-                                "Error al guardar: " + response.code(),
-                                Toast.LENGTH_LONG).show();
+                            Toast.makeText(requireContext(), "Error al guardar: " + response.code(), Toast.LENGTH_LONG).show();
                     }
                 }
-
 
                 @Override
                 public void onFailure(Call<Favoritos> call, Throwable throwable) {

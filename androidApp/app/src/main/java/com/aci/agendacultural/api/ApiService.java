@@ -46,10 +46,6 @@ public interface ApiService {
     @GET("api/eventos")
     public Call<List<Eventos>> findAll();
 
-    //encontrar evento por ID
-    @GET("api/eventos/evento/{eventoId}")
-    Call<Eventos> findById(@Path("eventoId") int eventoId);
-
     //filtrar eventos por categoría
     @GET("api/eventos/{categoria}")
     Call<List<Eventos>> findByCategoria(@Path("categoria") String categoria);
@@ -60,10 +56,6 @@ public interface ApiService {
     //filtrar eventos por sala (para el Dialog de fichaSala)
     @GET("api/eventos/sala/{salaId}")
     Call<List<Eventos>> findBySala(@Path("salaId") int salaId);
-
-    // filtrar eventos por fecha
-    @GET("api/eventos/fecha/{fechaIntroducida}")
-    Call<List<Eventos>> findByFecha(@Path("fechaIntroducida") String fecha);
 
     // filtrar por nombre (para las fichas) (al final por Id no porque las pelis tienen muchos registros de la misma peli)
     @GET("api/eventos/evento/{nombre}")
@@ -91,15 +83,9 @@ public interface ApiService {
 
     // añadir favorito
     @POST("api/favoritos/usuario/{usuarioId}/evento")
-    Call<Favoritos> addFavorito(
-            @Path("usuarioId") int usuarioId,
-            @Query("nombre") String nombre
-    );
+    Call<Favoritos> addFavorito(@Path("usuarioId") int usuarioId, @Query("nombre") String nombre);
 
     // eliminar favorito
     @DELETE("api/favoritos/usuario/{usuarioId}/evento")
-    Call<Void> deleteFavorito(
-            @Path("usuarioId") int usuarioId,
-            @Query("nombre") String nombre
-    );
+    Call<Void> deleteFavorito(@Path("usuarioId") int usuarioId, @Query("nombre") String nombre);
 }
