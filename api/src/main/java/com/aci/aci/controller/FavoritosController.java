@@ -13,26 +13,51 @@ import org.springframework.web.bind.annotation.RestController;
 import com.aci.aci.model.Favoritos;
 import com.aci.aci.service.FavoritosService;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 @RestController 
 @RequestMapping ("/api/favoritos")
 public class FavoritosController {
 
+    private boolean esPropietario(Integer usuarioId) {
+    Object usuarioAutenticado = SecurityContextHolder
+            .getContext()
+            .getAuthentication()
+            .getPrincipal();
+
+    return usuarioAutenticado instanceof Integer && usuarioAutenticado.equals(usuarioId);
+    }
+
     @Autowired 
     private FavoritosService favoritosService;
 
     @GetMapping("/usuario/{usuarioId}")
-    public List<Favoritos> findByUsuario(@PathVariable Integer usuarioId) {
-        return favoritosService.getFavoritosByUsuarioId(usuarioId);
+    public ResponseEntity<?> findByUsuario(@PathVariable Integer usuarioId) {
+
+        if (!esPropietario(usuarioId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        return ResponseEntity.ok (favoritosService.getFavoritosByUsuarioId(usuarioId));
     }
 
     @PostMapping ("/usuario/{usuarioId}/evento")
-    public Favoritos addFavorito(@PathVariable Integer usuarioId, @RequestParam String nombre) { // RequstParam para que el nombre del evento se pase como parámetro en la URL por si tiene caracteres especiales y no se pueda pasar como PathVariable
-        return favoritosService.saveFavorito(usuarioId, nombre);
+    public ResponseEntity<?>  addFavorito(@PathVariable Integer usuarioId, @RequestParam String nombre) { // RequstParam para que el nombre del evento se pase como parámetro en la URL por si tiene caracteres especiales y no se pueda pasar como PathVariable
+        if (!esPropietario(usuarioId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        return ResponseEntity.ok(favoritosService.saveFavorito(usuarioId, nombre));
     }
 
     @DeleteMapping ("/usuario/{usuarioId}/evento")
-    public void deleteFavorito(@PathVariable Integer usuarioId, @RequestParam String nombre) {
+    public ResponseEntity<?> deleteFavorito(@PathVariable Integer usuarioId, @RequestParam String nombre) {
+        if (!esPropietario(usuarioId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         favoritosService.deleteFavorito(usuarioId, nombre);
+        return ResponseEntity.noContent().build();
     }
 }

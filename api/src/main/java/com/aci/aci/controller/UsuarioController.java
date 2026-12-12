@@ -11,6 +11,10 @@ import java.util.Optional;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.aci.aci.security.JwtSecurity;
+import org.springframework.security.core.context.SecurityContextHolder;
+
+
 @RestController 
 @RequestMapping ("/api/usuario")
 public class UsuarioController {
@@ -18,10 +22,18 @@ public class UsuarioController {
     @Autowired 
     private UsuarioService usuarioService;
 
+    @Autowired
+    private JwtSecurity jwtSecurity;
+
     @GetMapping ("/{userId}") //encontrar usuarios por id para cargar su info en la pantalla perfil
     public ResponseEntity<Map<String, Object>> findByid(@PathVariable Integer userId) {
         Optional<Usuario> usuario = usuarioService.getById(userId);
         
+        // corrobora que el usuario que ha accedido es el mismo que del que se van a cargar los datos
+        if (!esPropietario(userId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         if (usuario.isPresent()) {
             Map<String, Object> datos = new HashMap<>();
 
@@ -43,12 +55,16 @@ public class UsuarioController {
         Optional<Usuario> usuario = usuarioService.checkUser(email, contrasenyaEscrita); //se comprueba si los datos introducidos son correctos
 
         if (usuario.isPresent()) {
+            Integer userId = usuario.get().getUserId(); // se recupera el usuario id
+
+            String token = jwtSecurity.generarToken(userId); // se genera el token para el usuario
+
             Map<String, Object> response = new HashMap<>();
             response.put("message", "Inicio de sesión correcto.");
-            response.put("userId", usuario.get().getUserId());
+            response.put("userId", userId);
+            response.put("token", token); // se incluye el token en la respuesta del login
             return ResponseEntity.ok(response);
         }
-
         return ResponseEntity.status(401).body(Map.of("message", "Datos incorrectos."));
     }
 
@@ -67,8 +83,13 @@ public class UsuarioController {
     //cambiar contraseña comprobando la actual 
     @PutMapping ("/{userId}/contrasena")
     public ResponseEntity<String> changePassword(@PathVariable Integer userId, @RequestBody Map<String, String> datos) {
+
         String contrasenyaActual = datos.get("contrasenyaActual");
         String nuevaContrasenya = datos.get("nuevaContrasenya");
+
+        if (!esPropietario(userId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("No puedes modificar otra cuenta que no sea la tuya.");
+        }
 
         usuarioService.changePassword(userId, contrasenyaActual, nuevaContrasenya);
         return ResponseEntity.ok("Contraseña cambiada correctamente.");
@@ -77,8 +98,24 @@ public class UsuarioController {
     //eliminar usuario
     @DeleteMapping ("/{userId}")
     public ResponseEntity<Void> deleteUsuario(@PathVariable  Integer userId) {
+
+        if (!esPropietario(userId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         usuarioService.deleteUsuario(userId);
         return ResponseEntity.noContent().build();
+    }
+
+    // recupera el usuario autenticado con jwt
+    private boolean esPropietario(Integer userId) {
+        Object usuarioAutenticado = SecurityContextHolder // comprueba que su id es el mismo que el de la url
+                .getContext()
+                .getAuthentication()
+                .getPrincipal();
+
+        // true si coincide y false si es otro usuario intentando acceder a sus datos
+        return usuarioAutenticado instanceof Integer && usuarioAutenticado.equals(userId);
     }
     
 }

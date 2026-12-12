@@ -94,10 +94,15 @@ public class CalendarioFragment extends Fragment {
         if (evento.getCategoria().equals("expo")) {
 
             LocalDate inicio = LocalDate.parse(evento.getFechaInicio());
-            LocalDate fFinal = LocalDate.parse(evento.getFechaFinal());
 
-            return !fecha.isBefore(inicio) && !fecha.isAfter(fFinal);
+            // hay una exposición en la fCanal que no tiene fecha final y causaba Fatal exception entonces lo trato en un bucle if
+            if (evento.getFechaFinal() != null) {
+                LocalDate fFinal = LocalDate.parse(evento.getFechaFinal());
 
+                return !fecha.isBefore(inicio) && !fecha.isAfter(fFinal);
+            } else {
+                return !fecha.isBefore(inicio) ;
+            }
         }
         return false;
     }
@@ -117,7 +122,7 @@ public class CalendarioFragment extends Fragment {
 
         listaEventos = new ArrayList<>();
 
-        RetrofitClient retrofitClient = new RetrofitClient();
+        RetrofitClient retrofitClient = new RetrofitClient(requireContext());
         apiService = retrofitClient.getApi();
 
         calendarView = view.findViewById(R.id.calendarView);

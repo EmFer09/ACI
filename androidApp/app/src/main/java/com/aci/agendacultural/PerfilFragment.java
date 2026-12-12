@@ -59,7 +59,7 @@ public class PerfilFragment extends Fragment {
 
         if (userId != -1) {
             // cargar retrofit
-            RetrofitClient retrofitClient = new RetrofitClient();
+            RetrofitClient retrofitClient = new RetrofitClient(requireContext());
             apiService = retrofitClient.getApi();
 
             apiService.findUsuarioById(userId).enqueue(new Callback<Map<String, Object>>() {

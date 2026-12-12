@@ -13,26 +13,56 @@ import org.springframework.web.bind.annotation.RestController;
 import com.aci.aci.model.SalasFavoritas;
 import com.aci.aci.service.SalasFavoritasService;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
+
 @RestController 
 @RequestMapping ("/api/salas-favoritas")
 public class SalasFavoritasController {
+
+    private boolean esPropietario(Integer usuarioId) {
+        Object usuarioAutenticado = SecurityContextHolder
+            .getContext()
+            .getAuthentication()
+            .getPrincipal();
+
+    return usuarioAutenticado instanceof Integer && usuarioAutenticado.equals(usuarioId);
+    }
 
     @Autowired 
     private SalasFavoritasService salasFavoritasService;
 
     @GetMapping ("/usuario/{usuarioId}")
-    public List<SalasFavoritas> findByUsuario(@PathVariable Integer usuarioId) {
-        return salasFavoritasService.getSalasFavoritasByUsuarioId(usuarioId);
+    public ResponseEntity<?> findByUsuario(@PathVariable Integer usuarioId) {
+        if (!esPropietario(usuarioId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+         return ResponseEntity.ok(
+            salasFavoritasService.getSalasFavoritasByUsuarioId(usuarioId)
+         );
     }
 
     @PostMapping ("/usuario/{usuarioId}/sala")
-    public SalasFavoritas addSalaFavorita(@PathVariable Integer usuarioId, @RequestParam Integer salaId) {
-        return salasFavoritasService.saveSalaFavorita(usuarioId, salaId);
+    public ResponseEntity<?> addSalaFavorita(@PathVariable Integer usuarioId, @RequestParam Integer salaId) {
+        if (!esPropietario(usuarioId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        return ResponseEntity.ok(
+            salasFavoritasService.saveSalaFavorita(usuarioId, salaId)
+        );
     }
 
     @DeleteMapping ("/usuario/{usuarioId}/sala")
-    public void deleteSalaFavorita(@PathVariable Integer usuarioId, @RequestParam Integer salaId) {
+    public ResponseEntity<?> deleteSalaFavorita(@PathVariable Integer usuarioId, @RequestParam Integer salaId) {
+        if (!esPropietario(usuarioId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         salasFavoritasService.deleteSalaFavorita(usuarioId, salaId);
+        return ResponseEntity.noContent().build();
     }
     
 }

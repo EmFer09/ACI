@@ -85,7 +85,7 @@ public class FichaSalaDialogFragment extends DialogFragment {
         usuarioId = preferencias.getInt("userId", -1);
 
         // inicializo retrofit antes de nada
-        RetrofitClient retrofitClient = new RetrofitClient();
+        RetrofitClient retrofitClient = new RetrofitClient(requireContext());
         apiService = retrofitClient.getApi();
 
         nombreSala = vista.findViewById(R.id.nombreSalaFichaEv);
@@ -148,8 +148,14 @@ public class FichaSalaDialogFragment extends DialogFragment {
                             esFuturo = !inicio.isBefore(hoy);
 
                         } else if ("expo".equals(evento.getCategoria())) {
-                            LocalDate fin = LocalDate.parse(evento.getFechaFinal());
-                            esFuturo = !fin.isBefore(hoy);
+
+                            // lo mismo del nullpointer exception que cierra la app porque hay una expo que no tiene fecha final
+                            if (evento.getFechaFinal() != null) {
+                                LocalDate fin = LocalDate.parse(evento.getFechaFinal());
+                                esFuturo = !fin.isBefore(hoy);
+                            } else {
+                                esFuturo = true;
+                            }
                         }
 
                         if (esFuturo && nombres.add(evento.getNombre())) {
@@ -172,7 +178,7 @@ public class FichaSalaDialogFragment extends DialogFragment {
     // creo el metodo para que el botón guarde en favoritos
     private void guardarSalaFav() {
 
-        RetrofitClient retrofitClient = new RetrofitClient();
+        RetrofitClient retrofitClient = new RetrofitClient(requireContext());
         apiService = retrofitClient.getApi();
 
         if (!esSalaFavorita) {

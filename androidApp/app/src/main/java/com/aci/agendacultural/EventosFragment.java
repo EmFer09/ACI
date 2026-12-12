@@ -61,8 +61,12 @@ public class EventosFragment extends Fragment {
                         boolean esFuturo;
 
                         if (evento.getCategoria().equals("expo")) {
-                            LocalDate fin = LocalDate.parse(evento.getFechaFinal());
-                            esFuturo = !fin.isBefore(hoy);
+                            if (evento.getFechaFinal() != null){
+                                LocalDate fin = LocalDate.parse(evento.getFechaFinal());
+                                esFuturo = !fin.isBefore(hoy);
+                            } else {
+                                esFuturo = !inicio.isBefore(hoy);
+                            }
                         } else {
                             esFuturo = !inicio.isBefore(hoy);
                         } if (esFuturo && nombres.add(evento.getNombre())) {
@@ -99,7 +103,7 @@ public class EventosFragment extends Fragment {
         lista_eventos.setAdapter(adapter); // asocio el adapter al RecycleView (elemento xml) para mostrar los objetos de listaEventos
 
         // ahora se carga retrofit
-        RetrofitClient retrofitClient = new RetrofitClient();
+        RetrofitClient retrofitClient = new RetrofitClient(requireContext());
         apiService = retrofitClient.getApi();
 
         cargarEventos("expo"); // para que by default se carguen las exposiciones y luego al pulsar el botón cambie la lista:

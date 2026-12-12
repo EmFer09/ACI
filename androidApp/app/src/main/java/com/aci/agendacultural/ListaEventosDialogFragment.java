@@ -84,9 +84,13 @@ public class ListaEventosDialogFragment extends DialogFragment {
                             aplicaFecha = fechaSeleccionada.isEqual(inicio);
 
                         } else if ("expo".equals(evento.getCategoria())) {
-                            // ahora se calcula si hay alguna exposición en la fechaSeleccionada (metodo parecido al que hice ne CalendarFragment)
-                            LocalDate fin = LocalDate.parse(evento.getFechaFinal());
-                            aplicaFecha = !fechaSeleccionada.isBefore(inicio) && !fechaSeleccionada.isAfter(fin);
+                            // ahora se calcula si hay alguna exposición en la fechaSeleccionada (metodo parecido al que hice ne CalendarFragment) teniendo en cuenta que la fecha final puede ser null
+                            if (evento.getFechaFinal() != null) {
+                                LocalDate fin = LocalDate.parse(evento.getFechaFinal());
+                                aplicaFecha = !fechaSeleccionada.isBefore(inicio) && !fechaSeleccionada.isAfter(fin);
+                            } else {
+                                aplicaFecha = !fechaSeleccionada.isBefore(inicio);
+                            }
                         }
 
                         if (aplicaFecha && nombres.add(evento.getNombre())) {
@@ -135,7 +139,7 @@ public class ListaEventosDialogFragment extends DialogFragment {
         lista_eventos.setAdapter(adapter); // asocio el adapter al View
 
         // ahora se carga retrofit
-        RetrofitClient retrofitClient = new RetrofitClient();
+        RetrofitClient retrofitClient = new RetrofitClient(requireContext());
         apiService = retrofitClient.getApi();
 
         cargarEventos("expo"); // para que by default se carguen las exposiciones y luego al pulsar el botón cambie la lista:

@@ -80,7 +80,7 @@ public class FavsFragment extends Fragment {
 
         userId = preferencias.getInt("userId", -1);
 
-        RetrofitClient retrofitClient = new RetrofitClient();
+        RetrofitClient retrofitClient = new RetrofitClient(requireContext());
         apiService = retrofitClient.getApi();
 
         // inicializo los adaptadores

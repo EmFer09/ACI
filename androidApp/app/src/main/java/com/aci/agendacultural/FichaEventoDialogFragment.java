@@ -31,7 +31,6 @@ import com.aci.agendacultural.model.Usuario;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -108,7 +107,7 @@ public class FichaEventoDialogFragment extends DialogFragment {
         recyclerView.setAdapter(adapter);
 
         // llamada a retrofit
-        RetrofitClient retrofitClient = new RetrofitClient();
+        RetrofitClient retrofitClient = new RetrofitClient(requireContext());
         ApiService apiService = retrofitClient.getApi();
         Call<List<Eventos>> llamada = apiService.findByNombre(nombreEvento);
 
@@ -122,6 +121,10 @@ public class FichaEventoDialogFragment extends DialogFragment {
                     List<Eventos> eventos = response.body();
 
                     Eventos primerEvento = eventos.get(0); // solo uso el primer registro del evento con ese nombre xq en realidad por la cantidad de horas habrá más registros de ese nombreEvento
+                    Log.e("FICHA_EVENTO", "Nombre: " + primerEvento.getNombre());
+                    Log.e("FICHA_EVENTO", "Sala: " + primerEvento.getSala().getNombre());
+                    Log.e("FICHA_EVENTO", "Descripción: " + primerEvento.getDescripcion());
+
 
                     nombreSala.setText(primerEvento.getSala().getNombre());
                     descripcionEvento.setText(primerEvento.getDescripcion());
@@ -156,7 +159,7 @@ public class FichaEventoDialogFragment extends DialogFragment {
     // creo el metodo para que el botón guarde en favoritos
     private void guardarFavorito() {
 
-        RetrofitClient retrofitClient = new RetrofitClient();
+        RetrofitClient retrofitClient = new RetrofitClient(requireContext());
         ApiService apiService = retrofitClient.getApi();
 
         if (!esFavorito) {
@@ -219,7 +222,7 @@ public class FichaEventoDialogFragment extends DialogFragment {
             return;
         }
 
-        RetrofitClient retrofitClient = new RetrofitClient();
+        RetrofitClient retrofitClient = new RetrofitClient(requireContext());
         ApiService apiService = retrofitClient.getApi();
 
         Call<List<Favoritos>> llamada = apiService.getFavoritos(userId);

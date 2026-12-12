@@ -88,7 +88,7 @@ public class SalasFragment extends Fragment {
 
         filtroCategorias = view.findViewById(R.id.filtro_botones_pelis_expos);
 
-        RetrofitClient retrofitClient = new RetrofitClient();
+        RetrofitClient retrofitClient = new RetrofitClient(requireContext());
         apiService = retrofitClient.getApi();
 
         cargarSalas("exposiciones");

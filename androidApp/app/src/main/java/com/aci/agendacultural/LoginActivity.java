@@ -112,7 +112,7 @@ public class LoginActivity extends AppCompatActivity {
             nuevoUsuario.setEmail(correo);
             nuevoUsuario.setContrasenyaHash(password);
 
-            RetrofitClient retrofitClient = new RetrofitClient();
+            RetrofitClient retrofitClient = new RetrofitClient(this);
             ApiService apiService = retrofitClient.getApi();
 
             apiService.createUsuario(nuevoUsuario).enqueue(new Callback<Usuario>() {
@@ -147,7 +147,7 @@ public class LoginActivity extends AppCompatActivity {
         datos.put("contrasenyaEscrita", password);
 
         //conectar con retrofit api
-        RetrofitClient retrofitClient = new RetrofitClient();
+        RetrofitClient retrofitClient = new RetrofitClient(this);
         ApiService api = retrofitClient.getApi();
 
         Call<Map<String, Object>> llamada = api.checkUser(datos);
@@ -160,12 +160,13 @@ public class LoginActivity extends AppCompatActivity {
 
                 if (response.isSuccessful() && response.body() != null) {
 
-                    // recupera userId
+                    // recupera userId y token
                     int userId = ((Number) response.body().get("userId")).intValue();
+                    String token = (String) response.body().get("token");
 
                     // guarda el usuario que ha entrado
                     SharedPreferences preferencias = getSharedPreferences("sesion", MODE_PRIVATE);
-                    preferencias.edit().putInt("userId", userId).apply();
+                    preferencias.edit().putInt("userId", userId).putString("token", token).apply();
 
                     // abrir la app
                     Intent intent = new Intent(LoginActivity.this, MainActivity.class);

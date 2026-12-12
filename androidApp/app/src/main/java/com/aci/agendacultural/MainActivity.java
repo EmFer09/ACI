@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         //petició  n a api mediante retrofit
-        RetrofitClient retrofitClient = new RetrofitClient();
+        RetrofitClient retrofitClient = new RetrofitClient(this);
         ApiService api = retrofitClient.getApi();
 
         Call<List<Eventos>> call = api.findAll();
