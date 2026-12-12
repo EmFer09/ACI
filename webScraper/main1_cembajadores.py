@@ -81,9 +81,10 @@ csv_file = 'webScraper/datos/eventos1.csv'
 
 datos = pd.read_csv(csv_file)
 
+
 for index, row in datos.iterrows():
     cursor.execute(
-        "INSERT INTO eventos (nombre, sala_id, descripcion, fecha_inicio, hora, categoria) VALUES (%s, %s, %s, %s, %s, %s)",
+        "INSERT IGNORE INTO eventos (nombre, sala_id, descripcion, fecha_inicio, hora, categoria) VALUES (%s, %s, %s, %s, %s, %s)",
         (row['nombre'], row['sala_id'], row['descripcion'], row['fecha_inicio'], row['hora'], row['categoria'])
     )
 
