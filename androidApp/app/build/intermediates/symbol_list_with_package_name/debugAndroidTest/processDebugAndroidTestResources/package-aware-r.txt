@@ -1,0 +1,3 @@
+com.aci.agendacultural.test
+style WhiteBackgroundDialogTheme
+style WhiteBackgroundTheme

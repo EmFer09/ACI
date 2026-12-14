@@ -1,0 +1,226 @@
+[
+    {
+        "merged": "com.aci.agendacultural.app-debug-40:/layout_fragment_dialog_lista_eventos.xml.flat",
+        "source": "com.aci.agendacultural.app-main-42:/layout/fragment_dialog_lista_eventos.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\xml_backup_rules.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\xml\\backup_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_fragment_salas.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\fragment_salas.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_fragment_perfil.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\fragment_perfil.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_indep.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\indep.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable_ic_launcher_background.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable\\ic_launcher_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\mipmap-xxxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_salas.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\salas.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_barra_inferior.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\barra_inferior.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_fragment_dialog_eventos.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\fragment_dialog_eventos.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_fragment_dialog_salas.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\fragment_dialog_salas.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_iniciarsesion.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\iniciarsesion.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\menu_menu_desplegable.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\menu\\menu_desplegable.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_item_salas.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\item_salas.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_corazon_vacio.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\corazon_vacio.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_fragment_eventos.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\fragment_eventos.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\mipmap-mdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_corazon.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\corazon.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_mad.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\mad.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_calendar_day_layout.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\calendar_day_layout.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable_baseline_more_vert_24.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable\\baseline_more_vert_24.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\mipmap-xhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_activity_login.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_fragment_home.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\fragment_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_cultural.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\cultural.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_eventos.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\eventos.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\mipmap-xxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\mipmap-hdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_acimad.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\acimad.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\mipmap-xhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_agenda.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\agenda.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_fragment_calendario.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\fragment_calendario.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\mipmap-xxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_perfil.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\perfil.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_item_fechas_ev_dialog.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\item_fechas_ev_dialog.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\mipmap-xxxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_fragment_favs.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\fragment_favs.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_calendar_day_titles_container.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\calendar_day_titles_container.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_calendar_day_title_text.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\calendar_day_title_text.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_calendario.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\calendario.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\mipmap-mdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\mipmap-hdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\xml_data_extraction_rules.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\xml\\data_extraction_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_fragment_dialog_lista_eventos.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\fragment_dialog_lista_eventos.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_home.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\home.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_item_eventos.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\item_eventos.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_favs.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\favs.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_violetas.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\violetas.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\layout_calendar_month_header.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\layout\\calendar_month_header.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_readme.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\readme.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_violeta.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\violeta.png"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-debug-40:\\drawable-nodpi_logo.png.flat",
+        "source": "C:\\Users\\emili\\.gradle\\daemon\\9.6.0\\com.aci.agendacultural.app-main-42:\\drawable-nodpi\\logo.png"
+    }
+]
