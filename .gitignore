@@ -6,8 +6,11 @@
 
 # Android / Gradle
 **/build/
-.gradle/
-local.properties
+**/.gradle/
+**/local.properties
+
+# Configuración local de Spring Boot
+api/src/main/resources/application-local.properties
 
 # IntelliJ / Android Studio
 .idea/
