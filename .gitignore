@@ -1,0 +1,14 @@
+/fontACI/
+/planning/
+
+# Maven
+**/target/
+
+# Android / Gradle
+**/build/
+.gradle/
+local.properties
+
+# IntelliJ / Android Studio
+.idea/
+*.iml
