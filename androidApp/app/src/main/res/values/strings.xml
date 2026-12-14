@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">ACI_App</string>
+    <string name="descrip_aci">He desarrollado esta aplicación para mi trabajo de fin de grado del Grado Superior de DAM.
+        La idea detrás de esta aplicación surge de necesidad de tener un espacio personal en el que organizar todos los eventos culturales de salas independientes de interés que ofrece Madrid. Debido a su gran cantidad, muchas veces esf ácil olvidarse de eventos que, a pesar de generar interés, se pierden entre tanto ruido.</string>
+    <string name="desc_logo">"El logo de la Agenda Cultural Independiente (ACI)"</string>
+    <string name="logo_navegacion">"Logo de la aplicación (ACI Madrid) que sirve como botón para navegar a la pantalla home"</string>
+    <string name="menu_desplegable">"Menú desplegable para navegar a otras pantallas"</string>
+    <string name="menu_eventos">"Eventos"</string>
+    <string name="menu_calendario">"Calendario"</string>
+    <string name="menu_favs">"Favoritos"</string>
+    <string name="menu_salas">"Salas"</string>
+    <string name="menu_perfil">"Perfil"</string>
+    <string name="texto_eventos">¿Qué está pasando en la ciudad?</string>
+    <string name="filtro_expos">Exposiciones</string>
+    <string name="filtro_pelis">Películas</string>
+    <string name="inicio_ses">Iniciar sesión</string>
+    <string name="email_sesion">Correo electrónico</string>
+    <string name="info_usuario">Información de usuario</string>
+    <string name="cambiar_contr">Cambiar contraseña</string>
+    <string name="eliminar_cuenta">Eliminar cuenta</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+    <string name="blank">blank</string>
+    <string name="titulo_del_evento">Título del evento</string>
+    <string name="nombre_de_la_sala">Nombre de la sala</string>
+    <string name="cuando_es">¿Cuándo es?</string>
+    <string name="dia_Evento">Día del evento</string>
+    <string name="hora_Evento">Hora del evento</string>
+    <string name="donde_es">¿Dónde es?</string>
+    <string name="direccion_Evento">Dirección del evento</string>
+    <string name="mas_info">Para saber un poco más</string>
+    <string name="descripcion_evento">Descripción del evento</string>
+    <string name="guardar">Guardar</string>
+    <string name="fecha_inicio">Fecha inicio</string>
+    <string name="fecha_final">Fecha final</string>
+    <string name="web_Sala">Web de la sala</string>
+    <string name="pagina_web">Página web</string>
+    <string name="cartel_calendario">Selecciona un día para ver qué hay</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="lista_eventos_dialog">¿Qué planes hay hoy?</string>
+    <string name="nombre_usuario">Nombre de usuario:</string>
+    <string name="nom_usuario">nom_usuario</string>
+    <string name="email_email_com">email@email.com</string>
+    <string name="email">Email:</string>
+</resources>
