@@ -14,7 +14,6 @@ local.properties
 *.iml
 
 # Web scrapers que interfieren con las condiciones de uso de sus fuentes
-
 webScraper/main6_reinasofia.py
 webScraper/datos/eventos6.csv
 
