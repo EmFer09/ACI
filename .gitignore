@@ -12,3 +12,14 @@ local.properties
 # IntelliJ / Android Studio
 .idea/
 *.iml
+
+# Web scrapers que interfieren con las condiciones de uso de sus fuentes
+
+webScraper/main6_reinasofia.py
+webScraper/datos/eventos6.csv
+
+webScraper/main8_fmapfre.py
+webScraper/datos/eventos8.csv
+
+webScraper/main9_fcanal.py
+webScraper/datos/eventos9.csv

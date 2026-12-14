@@ -26,6 +26,7 @@ data = []
 #se usan bucles for para que se recorra la lista de películas en su totalidad
 for pelicula in peliculas:
     nombre = pelicula.find('h2').text
+    nombre = nombre.strip()
     descripcion = pelicula.find('div', class_="sinopsis").text
 
     #pero en este caso la información sobre fecha y hora no está en el mismo contenedor, por lo que hay que buscarla con su respectiva clase ("showtimelist")
@@ -81,9 +82,10 @@ csv_file = 'webScraper/datos/eventos1.csv'
 
 datos = pd.read_csv(csv_file)
 
+
 for index, row in datos.iterrows():
     cursor.execute(
-        "INSERT INTO eventos (nombre, sala_id, descripcion, fecha_inicio, hora, categoria) VALUES (%s, %s, %s, %s, %s, %s)",
+        "INSERT IGNORE INTO eventos (nombre, sala_id, descripcion, fecha_inicio, hora, categoria) VALUES (%s, %s, %s, %s, %s, %s)",
         (row['nombre'], row['sala_id'], row['descripcion'], row['fecha_inicio'], row['hora'], row['categoria'])
     )
 

@@ -3,11 +3,42 @@ from bs4 import BeautifulSoup
 import pandas as pd
 from urllib.parse import urljoin
 import pypdfium2 as pdfium
+import mysql.connector
+import os 
+from dotenv import load_dotenv
+from datetime import datetime
 
 categoria="película" 
 sala_id=3
 
+load_dotenv()
+
 url= "https://www.cinetecamadrid.com/programacion?to=today"
+
+
+#se preparan las variables que interesan para la extracción al .csv
+columnas = ['nombre', 'sala_id', 'fecha_inicio', 'categoria', 'descripcion', 'hora']
+data = []
+
+#para extraer el mes pasa lo mismo que en main2_cba:
+meses = {
+        "ENE": "01",
+        "FEB": "02",
+        "MAR": "03",
+        "ABR": "04",
+        "MAY": "05",
+        "JUN": "06",
+        "JUL": "07",
+        "AGO": "08",
+        "SEP": "09",
+        "OCT": "10",
+        "NOV": "11",
+        "DIC": "12"
+    }
+
+#el texto está sin formato por lo que es más difícil encontrar los datos que interesan, para encontrar la fecha se crea una lista con los días de la semana para encontrar las líneas de
+#texto que hacen referencia a fechas
+dias_semana = ["LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO", "DOMINGO"]
 
 #Esta página daba error 403 al hacer la petición, por lo que se añade un header para que la petición se haga como si fuera un navegador web
 headers = {
@@ -38,73 +69,96 @@ else:
     print("Error")
 
 #para extraer los datos del pdf descargados se usa la biblioteca pypdfium2
-text = "\n".join(
-    p.get_textpage().get_text_range() 
-    for p in pdfium.PdfDocument("PROGRAMA-CALENDARIO_NOV26_CINETECA.pdf")
+pdf = pdfium.PdfDocument("PROGRAMA-CALENDARIO_NOV26_CINETECA.pdf")
+
+pagina = pdf[8]
+text = pagina.get_textpage().get_text_range()
+
+lineas = text.splitlines()
+
+fecha_dia = None
+fecha_mes = None
+fecha_anio = None
+hora = None
+
+for linea in lineas:
+    palabras = linea.strip().split()
+
+    if len(palabras) >= 3 and palabras[1] in meses:
+        fecha_mes = meses[palabras[1]]
+        fecha_anio = "20" + palabras[2]
+        break
+
+for i, linea in enumerate(lineas):
+    linea = linea.strip()
+    palabras = linea.strip().split()
+        
+    # buscar día
+    if len(palabras) >= 2 and palabras[0] in dias_semana:
+        fecha_dia = palabras[1].zfill(2)
+        fecha_anio = str(fecha_anio)
+        fecha_mes = str(fecha_mes)
+        fecha_dia = str(fecha_dia)
+
+        fecha_inicio = f"{fecha_anio}-{fecha_mes}-{fecha_dia}"
+          
+    if "|" in linea and fecha_dia:
+        hora = linea.split("|")[0].strip()
+        sala = linea.split("|")[1].strip()
+
+        # solo guarda las sesiones de cine (las que tienen lugar en la sala azcona)
+        if sala == "SALA AZCONA":
+            nombre = lineas[i + 1].strip() 
+
+            # la descripción es todo lo que va después del nombre hasta la siguiente sesión (línea con |)
+            descripcion = []
+            j = i +2 
+
+            while j < len(lineas):
+                texto = lineas[j].strip()
+                texto_siguiente = texto.split()
+
+                if "|" in texto:
+                    break
+
+                if len(texto_siguiente) >= 2 and texto_siguiente[0] in dias_semana:
+                    break
+
+                if texto:
+                    descripcion.append(texto)
+
+                j += 1
+
+            descripcion = " ".join(descripcion)
+
+            data.append([nombre, sala_id, fecha_inicio, categoria, descripcion, hora])
+
+df = pd.DataFrame(data, columns=columnas) 
+df.to_csv("webScraper/datos/eventos3.csv", index=False, encoding="utf-8-sig")
+
+conexion = mysql.connector.connect(
+     host = os.getenv("DB_HOST"),
+     user = os.getenv("DB_USER"),
+     password = os.getenv("DB_PASSWORD"),
+     database = os.getenv("DB_NAME")
 )
 
-#se preparan las variables que interesan para la extracción al .csv
-columnas = ['nombre', 'sala_id', 'descripcion', 'fecha_inicio', 'hora', 'categoria']
-data = []
+cursor = conexion.cursor()
 
-#el texto está sin formato por lo que es más difícil encontrar los datos que interesan, para encontrar la fecha se crea una lista con los días de la semana para encontrar las líneas de
-#texto que hacen referencia a fechas
-dias_semana = ["LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO", "DOMINGO"]
+csv_file = 'webScraper/datos/eventos3.csv'
 
-for dia in dias_semana:
-    if dia in text:
-        fecha = text.find(dia)
+datos = pd.read_csv(csv_file)
 
-#para extraer el mes pasa lo mismo que en main2_cba:
-meses = {
-        "ENE": "01",
-        "FEB": "02",
-        "MAR": "03",
-        "ABR": "04",
-        "MAY": "05",
-        "JUN": "06",
-        "JUL": "07",
-        "AGO": "08",
-        "SEP": "09",
-        "OCT": "10",
-        "NOV": "11",
-        "DIC": "12"
-    }
+for index, row in datos.iterrows():
+    cursor.execute(
+        "INSERT INTO eventos (nombre, sala_id, fecha_inicio, descripcion, hora, categoria) VALUES (%s, %s, %s, %s, %s, %s)",
+        (row['nombre'], row['sala_id'], row['fecha_inicio'], row['descripcion'], row['hora'], row['categoria'])
+    )
 
-#es necesario separar el texto en líneas y estas en palabras para delimitar los resultados
-for linea in text.splitlines():
+conexion.commit()
+print("Todo ok")
+
+cursor.close()
+conexion.close() 
+
  
-    """ costó ubicar "NOV 26" ya que parecía ser una línea de 2 palabras pero iba junto a "CALENDARIO" entonces mediante el siguiente if se ubicó que era una línea de 3 palabras
-          if "NOV" in linea:
-        print(repr(linea)) """
-    
-    palabras = linea.strip().split()
-    
-    #ahora aprovechando el mismo bucle que delimita las líneas en frases de dos palabras buscamos el mes que está indicado una vez como "NOV 26"
-    if len(palabras) >= 3:
-        if palabras[1] in meses and palabras[2].isdigit() and len(palabras[2]) == 2:
-            fecha_mes = meses[palabras[1]]
-            fecha_anio = "20" + palabras[2]
-    
-for linea in text.splitlines():
-    palabras = linea.strip().split()
-    #después comprobamos si los elementos de esa línea (las palabras) son alguno de los días de la semana
-    if len(palabras) >= 2:
-        if palabras[0] in dias_semana:
-            fecha_dia = palabras[1]
-            fecha_inicio = f"{fecha_anio}-{fecha_mes}-{fecha_dia}"
-            print(fecha_inicio)
-
-#Ahora se busca la hora
-for linea in text.splitlines():
-    palabras = linea.strip().split()
-    if palabras:
-        if (
-            len(palabras[0]) == 5 
-            and palabras[0][0].isdigit()
-            and palabras[0][1].isdigit()
-            and palabras[0][2] == ":"
-            and palabras[0][3].isdigit()
-            and palabras[0][4].isdigit()
-        ):
-            print(palabras[0])     
