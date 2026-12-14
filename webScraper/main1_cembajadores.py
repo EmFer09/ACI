@@ -26,6 +26,7 @@ data = []
 #se usan bucles for para que se recorra la lista de películas en su totalidad
 for pelicula in peliculas:
     nombre = pelicula.find('h2').text
+    nombre = nombre.strip()
     descripcion = pelicula.find('div', class_="sinopsis").text
 
     #pero en este caso la información sobre fecha y hora no está en el mismo contenedor, por lo que hay que buscarla con su respectiva clase ("showtimelist")

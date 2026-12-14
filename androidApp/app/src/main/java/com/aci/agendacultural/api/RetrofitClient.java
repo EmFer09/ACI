@@ -2,6 +2,7 @@ package com.aci.agendacultural.api;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.util.Log;
 
 import okhttp3.OkHttpClient;
 import okhttp3.Request;

@@ -144,7 +144,7 @@
                 android:scrollbars="none"
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="16dp"
-                android:layout_marginTop="12dp" />
+                android:layout_marginTop="36dp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 

@@ -78,7 +78,8 @@ public class FichaEventoDialogFragment extends DialogFragment {
         Dialog dialog = new Dialog(requireContext());
         dialog.setContentView(vista);
 
-        nombreEvento = getArguments().getString(ARG_EVENTO_NOMBRE); // se recupera el evento
+        nombreEvento = getArguments().getString(ARG_EVENTO_NOMBRE).trim();; // se recupera el evento
+
         SharedPreferences preferencias = requireContext()           // se recupera el usuario
                 .getSharedPreferences("sesion", Context.MODE_PRIVATE);
 
@@ -114,6 +115,7 @@ public class FichaEventoDialogFragment extends DialogFragment {
         llamada.enqueue(new Callback<List<Eventos>>() {
             @Override
             public void onResponse(Call<List<Eventos>> call, Response<List<Eventos>> response) {
+                Log.d("FICHA_EVENTO", "HTTP: " + response.code());
 
                 if (response.isSuccessful() && response.body() != null && !response.body().isEmpty()) {
 
@@ -121,10 +123,6 @@ public class FichaEventoDialogFragment extends DialogFragment {
                     List<Eventos> eventos = response.body();
 
                     Eventos primerEvento = eventos.get(0); // solo uso el primer registro del evento con ese nombre xq en realidad por la cantidad de horas habrá más registros de ese nombreEvento
-                    Log.e("FICHA_EVENTO", "Nombre: " + primerEvento.getNombre());
-                    Log.e("FICHA_EVENTO", "Sala: " + primerEvento.getSala().getNombre());
-                    Log.e("FICHA_EVENTO", "Descripción: " + primerEvento.getDescripcion());
-
 
                     nombreSala.setText(primerEvento.getSala().getNombre());
                     descripcionEvento.setText(primerEvento.getDescripcion());
@@ -143,14 +141,16 @@ public class FichaEventoDialogFragment extends DialogFragment {
                         recyclerHoras.clear();
                         recyclerHoras.addAll(response.body());
 
-                        adapter.notifyDataSetChanged();
+                        adapter = new HorariosAdapter(recyclerHoras);
+                        recyclerView.setAdapter(adapter);
                     }
                 }
             }
 
             @Override
             public void onFailure(Call<List<Eventos>> call, Throwable throwable) {
-                throwable.printStackTrace();
+                // throwable.printStackTrace();
+                Log.e("FICHA_EVENTO", "Error de conexión", throwable);
             }
         });
         return dialog;
@@ -177,8 +177,6 @@ public class FichaEventoDialogFragment extends DialogFragment {
 
                         Toast.makeText(requireContext(), "Guardado en favoritos", Toast.LENGTH_SHORT).show();
                     }  else {
-                            Log.e("FAVORITOS", "Error: " + response.code());
-
                             Toast.makeText(requireContext(), "Error al guardar: " + response.code(), Toast.LENGTH_LONG).show();
                     }
                 }
